@@ -3,6 +3,7 @@ Release note generator for JIRA tickets.
 """
 import os
 import re
+import argparse
 from dotenv import load_dotenv
 import pyperclip
 
@@ -61,5 +62,14 @@ def generate_release_notes(pr_messages):
 
 
 if __name__ == "__main__":
-    # Run with no messages to show example (will be copied to clipboard)
-    generate_release_notes([])
+    parser = argparse.ArgumentParser(
+        description="Generate release notes from PR messages"
+    )
+    parser.add_argument(
+        "messages",
+        nargs="*",
+        help="PR messages in format 'TICKET-ID: Note' (if none provided, shows example)"
+    )
+    args = parser.parse_args()
+    
+    generate_release_notes(args.messages)
